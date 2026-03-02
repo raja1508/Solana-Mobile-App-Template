@@ -1,7 +1,8 @@
-import { Button, View } from 'react-native'
+import { Button, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import { SolanaCluster } from '@wallet-ui/react-native-kit'
 import { appStyles } from '@/constants/app-styles'
+import { Text } from 'react-native'
 
 export function NetworkUiSelect({
   networks,
@@ -18,12 +19,22 @@ export function NetworkUiSelect({
         .filter((i) => i.id !== selectedNetwork.id)
         .map((network) => (
           <View key={network.id}>
-            <Button
+            {/* <Button
               disabled={selectedNetwork.id === network.id}
               onPress={() => setSelectedNetwork(network)}
               title={`Connect to ${network.label}`}
-            />
+            /> */}
+
+              <TouchableOpacity onPress={() => setSelectedNetwork(network)} 
+              style={appStyles.primaryButton} 
+              disabled={selectedNetwork.id === network.id}
+              >
+                <Text style={appStyles.buttonText}>
+                      Connect to {network.label}
+              </Text>
+              </TouchableOpacity>
           </View>
+
         ))}
     </View>
   )

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, View } from 'react-native'
+import { Button, TouchableOpacity, View, Text } from 'react-native'
 import { appStyles } from '@/constants/app-styles'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { Address } from '@solana/kit'
@@ -19,7 +19,11 @@ export function AccountFeatureSignMessage({ address }: { address: Address }) {
   }
   return (
     <View style={appStyles.stack}>
-      <Button onPress={submit} title={title} />
+      <TouchableOpacity onPress={submit} style={appStyles.primaryButton} >
+        <Text style={appStyles.buttonText}>
+        {title}
+      </Text>
+      </TouchableOpacity>
     </View>
   )
 }

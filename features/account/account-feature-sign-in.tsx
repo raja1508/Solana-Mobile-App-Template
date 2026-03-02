@@ -1,4 +1,4 @@
-import { Button, View } from 'react-native'
+import { Button, Text, TouchableOpacity, View } from 'react-native'
 import { appStyles } from '@/constants/app-styles'
 import { Account, useMobileWallet } from '@wallet-ui/react-native-kit'
 
@@ -18,7 +18,11 @@ export function AccountFeatureSignIn({ account }: { account?: Account }) {
   }
   return (
     <View style={appStyles.stack}>
-      <Button onPress={submit} title={`Sign In ${account ? `with ${account.label}` : 'and connect'}`} />
+      <TouchableOpacity onPress={submit} style={appStyles.primaryButton} >
+        <Text style={appStyles.buttonText}>
+        Sign In {account ? `with ${account.label}` : 'and connect'}
+      </Text>
+      </TouchableOpacity>
     </View>
   )
 }

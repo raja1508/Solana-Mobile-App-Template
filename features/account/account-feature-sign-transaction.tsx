@@ -1,4 +1,4 @@
-import { Button, View } from 'react-native'
+import { Button, Text, TouchableOpacity, View } from 'react-native'
 import { appStyles } from '@/constants/app-styles'
 import { getAddMemoInstruction } from '@solana-program/memo'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
@@ -24,7 +24,11 @@ export function AccountFeatureSignTransaction({ address }: { address: Address })
   }
   return (
     <View style={appStyles.stack}>
-      <Button onPress={submit} title="Sign transaction" />
+      <TouchableOpacity onPress={submit} style={appStyles.primaryButton} >
+        <Text style={appStyles.buttonText}>
+        Sign transaction
+      </Text>
+      </TouchableOpacity>
     </View>
   )
 }

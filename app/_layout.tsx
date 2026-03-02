@@ -7,7 +7,7 @@ export default function RootLayout() {
   return (
     <AppProviders>
       <Stack>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(tab)" options={{ headerShown: false }} />
       </Stack>
       <StatusBar style="auto" />
     </AppProviders>

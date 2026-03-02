@@ -6,5 +6,5 @@ import { Address } from '@solana/kit'
 export function AccountFeatureGetBalance({ address }: { address: Address }) {
   const { data, isLoading } = useAccountGetBalance({ address })
 
-  return <Text>Balance: {isLoading ? '...' : `${lamportsToSol(data?.value ?? 0n)} SOL`}</Text>
+  return <Text style={{color: "#ffffff"}}>Balance: {isLoading ? '...' : `${lamportsToSol(data?.value ?? 0n)} SOL`}</Text>
 }
